@@ -3,8 +3,12 @@ import { Tab } from '@krgaa/react-developer-burger-ui-components';
 import styles from './burger-ingredients.module.css';
 
 export const BurgerIngredients = ({ ingredients }) => {
-  console.log(ingredients);
-
+  const groups = ingredients.reduce((acc, current) => {
+    acc[current.type] ??= [];
+    acc[current.type].push(current);
+    return acc;
+  }, {});
+  console.log(groups);
   return (
     <section className={styles.burger_ingredients}>
       <nav>
