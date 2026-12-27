@@ -1,7 +1,27 @@
 .burger_constructor {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 16px;
+  width: 600px;
+  padding-top: clamp(0px, 100vh - 500px, 40px);
+  color: var(--text-primary-color);
+}
+
+.fillings {
   display: flex;
   flex-direction: column;
-  width: 600px;
-  padding-bottom: 20px;
-  color: var(--text-primary-color);
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.filling {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 8px;
 }

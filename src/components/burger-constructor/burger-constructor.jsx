@@ -1,4 +1,7 @@
-import { ConstructorElement } from '@krgaa/react-developer-burger-ui-components';
+import {
+  ConstructorElement,
+  DragIcon,
+} from '@krgaa/react-developer-burger-ui-components';
 
 import { bun as bunCategory } from '../../utils/categories.js';
 
@@ -9,28 +12,33 @@ export const BurgerConstructor = ({ ingredients }) => {
   const fillings = ingredients.filter((i) => i.type !== bunCategory.type);
 
   return (
-    <section className={styles.burger_constructor}>
+    <section className={`${styles.burger_constructor} pb-5`}>
       <ConstructorElement
         type="top"
         isLocked
         text={bun.name}
         price={bun.price}
-        thumbnail={bun.image}
+        thumbnail={bun.image_mobile}
       />
-      {fillings.map((ingredient) => (
-        <ConstructorElement
-          key={ingredient._id}
-          text={ingredient.name}
-          price={ingredient.price}
-          thumbnail={ingredient.image}
-        />
-      ))}
+      <ul className={`${styles.fillings} custom-scroll`}>
+        {fillings.map((ingredient) => (
+          <li key={ingredient._id} className={styles.filling}>
+            <DragIcon type="primary" />
+            <ConstructorElement
+              text={ingredient.name}
+              price={ingredient.price}
+              thumbnail={ingredient.image_mobile}
+            />
+          </li>
+        ))}
+      </ul>
+
       <ConstructorElement
         type="bottom"
         isLocked
         text={bun.name}
         price={bun.price}
-        thumbnail={bun.image}
+        thumbnail={bun.image_mobile}
       />
     </section>
   );
