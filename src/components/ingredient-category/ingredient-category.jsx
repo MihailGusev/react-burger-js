@@ -1,0 +1,20 @@
+import BurgerIngredient from '@components/burger-ingredient/burger-ingredient.jsx';
+
+import styles from './ingredient-category.module.css';
+
+function IngredientCategory({ name, items }) {
+  return (
+    <section>
+      <h2>{name}</h2>
+      <ul className={styles.list}>
+        {items.map((item) => (
+          <li key={item._id}>
+            <BurgerIngredient name={item.name} image={item.image} price={item.price} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export default IngredientCategory;
