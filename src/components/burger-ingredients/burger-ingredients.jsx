@@ -1,5 +1,5 @@
 import { Tab } from '@krgaa/react-developer-burger-ui-components';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 import IngredientCategory from '@components/ingredient-category/ingredient-category.jsx';
 import { categories } from '@utils/categories.js';
@@ -14,9 +14,11 @@ export const BurgerIngredients = ({ ingredients }) => {
   }, {});
 
   const [activeCategory, setActiveCategory] = useState(categories[0].type);
+  const categoryRefs = useRef({});
 
-  function handleActiveCategory(category) {
-    setActiveCategory(category);
+  function handleActiveCategory(categoryType) {
+    setActiveCategory(categoryType);
+    categoryRefs.current[categoryType]?.scrollIntoView({ behavior: 'smooth' });
   }
 
   return (
@@ -24,13 +26,11 @@ export const BurgerIngredients = ({ ingredients }) => {
       <nav>
         <ul className={styles.menu}>
           {categories.map((category) => (
-            <li key={category.id}>
+            <li key={category.type}>
               <Tab
                 value={category.type}
                 active={category.type === activeCategory}
-                onClick={() => {
-                  handleActiveCategory(category.type);
-                }}
+                onClick={handleActiveCategory}
               >
                 {category.name}
               </Tab>
@@ -38,13 +38,18 @@ export const BurgerIngredients = ({ ingredients }) => {
           ))}
         </ul>
       </nav>
-      {categories.map((category) => (
-        <IngredientCategory
-          key={category.type}
-          name={category.name}
-          items={groups[category.type] || []}
-        />
-      ))}
+      <div className={`${styles.categories} custom-scroll`}>
+        {categories.map((category) => (
+          <IngredientCategory
+            ref={(node) => {
+              categoryRefs.current[category.type] = node;
+            }}
+            key={category.type}
+            name={category.name}
+            items={groups[category.type] || []}
+          />
+        ))}
+      </div>
     </section>
   );
 };

@@ -13,3 +13,8 @@
   text-align: center;
   list-style-type: none;
 }
+
+.categories {
+  min-height: 0;
+  overflow-y: auto;
+}

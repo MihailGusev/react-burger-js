@@ -2,9 +2,9 @@ import BurgerIngredient from '@components/burger-ingredient/burger-ingredient.js
 
 import styles from './ingredient-category.module.css';
 
-function IngredientCategory({ name, items }) {
+function IngredientCategory({ name, items, ref }) {
   return (
-    <section>
+    <section ref={ref}>
       <h2>{name}</h2>
       <ul className={styles.list}>
         {items.map((item) => (
