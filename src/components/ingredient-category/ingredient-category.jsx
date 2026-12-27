@@ -2,14 +2,19 @@ import BurgerIngredient from '@components/burger-ingredient/burger-ingredient.js
 
 import styles from './ingredient-category.module.css';
 
-function IngredientCategory({ name, items, ref }) {
+function IngredientCategory({ name, items, ref, counts }) {
   return (
     <section ref={ref}>
       <h2>{name}</h2>
       <ul className={styles.list}>
         {items.map((item) => (
           <li key={item._id}>
-            <BurgerIngredient name={item.name} image={item.image} price={item.price} />
+            <BurgerIngredient
+              name={item.name}
+              image={item.image}
+              price={item.price}
+              count={counts[item._id] ?? 0}
+            />
           </li>
         ))}
       </ul>

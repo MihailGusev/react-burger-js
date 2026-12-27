@@ -1,11 +1,15 @@
 import { AppHeader } from '@components/app-header/app-header';
 import { BurgerConstructor } from '@components/burger-constructor/burger-constructor';
 import { BurgerIngredients } from '@components/burger-ingredients/burger-ingredients';
+import { bun as bunCategory } from '@utils/categories.js';
 import { ingredients } from '@utils/ingredients';
 
 import styles from './app.module.css';
 
 export const App = () => {
+  const bun = ingredients.find((i) => i.type === bunCategory.type);
+  const fillings = ingredients.filter((i) => i.type !== bunCategory.type);
+
   return (
     <div className={styles.app}>
       <AppHeader />
@@ -13,8 +17,11 @@ export const App = () => {
         Соберите бургер
       </h1>
       <main className={`${styles.main} pl-5 pr-5`}>
-        <BurgerIngredients ingredients={ingredients} />
-        <BurgerConstructor ingredients={ingredients} />
+        <BurgerIngredients
+          ingredients={ingredients}
+          selection={[bun, ...fillings, bun]}
+        />
+        <BurgerConstructor bun={bun} fillings={fillings} />
       </main>
     </div>
   );

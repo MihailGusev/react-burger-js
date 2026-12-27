@@ -4,13 +4,10 @@ import {
 } from '@krgaa/react-developer-burger-ui-components';
 
 import OrderSummary from '@components/order-summary/order-summary.jsx';
-import { bun as bunCategory } from '@utils/categories.js';
 
 import styles from './burger-constructor.module.css';
 
-export const BurgerConstructor = ({ ingredients }) => {
-  const bun = ingredients.find((i) => i.type === bunCategory.type);
-  const fillings = ingredients.filter((i) => i.type !== bunCategory.type);
+export const BurgerConstructor = ({ bun, fillings }) => {
   const total =
     bun.price * 2 + fillings.reduce((acc, current) => acc + current.price, 0);
 

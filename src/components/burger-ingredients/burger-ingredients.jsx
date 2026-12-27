@@ -6,10 +6,16 @@ import { categories } from '@utils/categories.js';
 
 import styles from './burger-ingredients.module.css';
 
-export const BurgerIngredients = ({ ingredients }) => {
+export const BurgerIngredients = ({ ingredients, selection }) => {
   const groups = ingredients.reduce((acc, current) => {
     acc[current.type] ??= [];
     acc[current.type].push(current);
+    return acc;
+  }, {});
+
+  const counts = selection.reduce((acc, current) => {
+    acc[current._id] ??= 0;
+    acc[current._id] += 1;
     return acc;
   }, {});
 
@@ -47,6 +53,7 @@ export const BurgerIngredients = ({ ingredients }) => {
             key={category.type}
             name={category.name}
             items={groups[category.type] || []}
+            counts={counts}
           />
         ))}
       </div>
