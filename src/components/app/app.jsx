@@ -1,9 +1,11 @@
 import { Preloader } from '@krgaa/react-developer-burger-ui-components';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { AppHeader } from '@components/app-header/app-header';
 import { BurgerConstructor } from '@components/burger-constructor/burger-constructor';
 import { BurgerIngredients } from '@components/burger-ingredients/burger-ingredients';
+import IngredientDetails from '@components/ingredient-details/ingredient-details.jsx';
+import Modal from '@components/modal/modal.jsx';
 import getIngredients from '@utils/api.js';
 import { bun as bunCategory } from '@utils/categories.js';
 
@@ -13,9 +15,7 @@ export const App = () => {
   const [ingredients, setIngredients] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  const bun = ingredients.find((i) => i.type === bunCategory.type);
-  const fillings = ingredients.filter((i) => i.type !== bunCategory.type);
+  const [selectedIngredient, setSelectedIngredient] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -34,6 +34,13 @@ export const App = () => {
     return () => controller.abort();
   }, []);
 
+  const handleCloseModal = useCallback(() => {
+    setSelectedIngredient(null);
+  }, []);
+
+  const bun = ingredients.find((i) => i.type === bunCategory.type);
+  const fillings = ingredients.filter((i) => i.type !== bunCategory.type);
+
   let content;
   if (isLoading) {
     content = <Preloader />;
@@ -50,6 +57,7 @@ export const App = () => {
         <main className={`${styles.main} pl-5 pr-5`}>
           <BurgerIngredients
             ingredients={ingredients}
+            onIngredientClick={setSelectedIngredient}
             selection={[bun, ...fillings, bun]}
           />
           <BurgerConstructor bun={bun} fillings={fillings} />
@@ -62,6 +70,11 @@ export const App = () => {
     <div className={styles.app}>
       <AppHeader />
       {content}
+      {selectedIngredient && (
+        <Modal title="Детали ингредиента" onClose={handleCloseModal}>
+          <IngredientDetails ingredient={selectedIngredient} />
+        </Modal>
+      )}
     </div>
   );
 };

@@ -2,9 +2,9 @@ import { Counter, CurrencyIcon } from '@krgaa/react-developer-burger-ui-componen
 
 import styles from './burger-ingredient.module.css';
 
-function BurgerIngredient({ name, price, image, count }) {
+function BurgerIngredient({ name, price, image, count, onIngredientClick }) {
   return (
-    <button type="button" className={styles.card}>
+    <button type="button" className={styles.card} onClick={onIngredientClick}>
       <img className={styles.image} src={image} alt="" width="240" height="120" />
       <span className={`${styles.price} text text_type_digits-default mt-1 mb-1`}>
         {price}

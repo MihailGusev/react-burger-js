@@ -6,7 +6,7 @@ import { categories } from '@utils/categories.js';
 
 import styles from './burger-ingredients.module.css';
 
-export const BurgerIngredients = ({ ingredients, selection }) => {
+export const BurgerIngredients = ({ ingredients, selection, onIngredientClick }) => {
   const groups = ingredients.reduce((acc, current) => {
     acc[current.type] ??= [];
     acc[current.type].push(current);
@@ -54,6 +54,7 @@ export const BurgerIngredients = ({ ingredients, selection }) => {
             name={category.name}
             items={groups[category.type] || []}
             counts={counts}
+            onIngredientClick={onIngredientClick}
           />
         ))}
       </div>

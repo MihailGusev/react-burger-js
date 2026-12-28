@@ -2,7 +2,7 @@ import BurgerIngredient from '@components/burger-ingredient/burger-ingredient.js
 
 import styles from './ingredient-category.module.css';
 
-function IngredientCategory({ name, items, ref, counts }) {
+function IngredientCategory({ name, items, ref, counts, onIngredientClick }) {
   return (
     <section ref={ref}>
       <h2>{name}</h2>
@@ -13,6 +13,7 @@ function IngredientCategory({ name, items, ref, counts }) {
               name={item.name}
               image={item.image}
               price={item.price}
+              onIngredientClick={() => onIngredientClick(item)}
               count={counts[item._id] ?? 0}
             />
           </li>
