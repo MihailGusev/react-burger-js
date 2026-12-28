@@ -1,0 +1,24 @@
+.summary {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.total svg {
+  width: 36px;
+  height: 36px;
+}
+
+@media (height <= 600px) {
+  .summary {
+    margin-top: 0;
+  }
+}
