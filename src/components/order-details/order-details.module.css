@@ -1,0 +1,53 @@
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0 clamp(20px, 8vh, 80px);
+  text-align: center;
+}
+
+.details .number {
+  font-size: min(19vw, 144px);
+  text-shadow:
+    0 0 16px rgb(51 51 255 / 25%),
+    0 0 32px rgb(51 51 255 / 50%);
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  isolation: isolate;
+}
+
+.badge::before,
+.badge::after {
+  position: absolute;
+  inset: 12px;
+  z-index: -1;
+  background: linear-gradient(135deg, #801ab2, #4c4cff);
+  border-radius: 36% 50% 40%;
+  opacity: 0.4;
+  content: '';
+}
+
+.badge::after {
+  transform: rotate(65deg);
+}
+
+.badge svg {
+  width: 48px;
+  height: 48px;
+}
+
+@media (height <= 720px) {
+  .details {
+    padding-bottom: 20px;
+  }
+
+  .details .badge {
+    margin-block: 24px;
+  }
+}

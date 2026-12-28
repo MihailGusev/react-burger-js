@@ -7,7 +7,7 @@ import OrderSummary from '@components/order-summary/order-summary.jsx';
 
 import styles from './burger-constructor.module.css';
 
-export const BurgerConstructor = ({ bun, fillings }) => {
+export const BurgerConstructor = ({ bun, fillings, onOrder }) => {
   const total =
     bun.price * 2 + fillings.reduce((acc, current) => acc + current.price, 0);
 
@@ -39,7 +39,7 @@ export const BurgerConstructor = ({ bun, fillings }) => {
         price={bun.price}
         thumbnail={bun.image_mobile}
       />
-      <OrderSummary total={total} />
+      <OrderSummary total={total} onOrder={onOrder} />
     </section>
   );
 };

@@ -2,10 +2,9 @@ import { Preloader } from '@krgaa/react-developer-burger-ui-components';
 import { useCallback, useEffect, useState } from 'react';
 
 import { AppHeader } from '@components/app-header/app-header';
+import AppModal from '@components/app-modal/app-modal.jsx';
 import { BurgerConstructor } from '@components/burger-constructor/burger-constructor';
 import { BurgerIngredients } from '@components/burger-ingredients/burger-ingredients';
-import IngredientDetails from '@components/ingredient-details/ingredient-details.jsx';
-import Modal from '@components/modal/modal.jsx';
 import getIngredients from '@utils/api.js';
 import { bun as bunCategory } from '@utils/categories.js';
 
@@ -15,7 +14,7 @@ export const App = () => {
   const [ingredients, setIngredients] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [selectedIngredient, setSelectedIngredient] = useState(null);
+  const [modalState, setModalState] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -35,8 +34,15 @@ export const App = () => {
   }, []);
 
   const handleCloseModal = useCallback(() => {
-    setSelectedIngredient(null);
+    setModalState(null);
   }, []);
+
+  function handleIngredientClick(ingredient) {
+    setModalState({ type: 'ingredient', data: ingredient });
+  }
+  function handleOrder() {
+    setModalState({ type: 'order' });
+  }
 
   const bun = ingredients.find((i) => i.type === bunCategory.type);
   const fillings = ingredients.filter((i) => i.type !== bunCategory.type);
@@ -57,10 +63,10 @@ export const App = () => {
         <main className={`${styles.main} pl-5 pr-5`}>
           <BurgerIngredients
             ingredients={ingredients}
-            onIngredientClick={setSelectedIngredient}
+            onIngredientClick={handleIngredientClick}
             selection={[bun, ...fillings, bun]}
           />
-          <BurgerConstructor bun={bun} fillings={fillings} />
+          <BurgerConstructor bun={bun} fillings={fillings} onOrder={handleOrder} />
         </main>
       </>
     );
@@ -70,11 +76,7 @@ export const App = () => {
     <div className={styles.app}>
       <AppHeader />
       {content}
-      {selectedIngredient && (
-        <Modal title="Детали ингредиента" onClose={handleCloseModal}>
-          <IngredientDetails ingredient={selectedIngredient} />
-        </Modal>
-      )}
+      <AppModal modalState={modalState} onClose={handleCloseModal} />
     </div>
   );
 };
