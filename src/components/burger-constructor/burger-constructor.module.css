@@ -4,7 +4,7 @@
   justify-items: center;
   gap: 16px;
   width: 600px;
-  padding: clamp(0px, 100vh - 600px, 40px) 0 20px;
+  padding-bottom: 20px;
   color: var(--text-primary-color);
 }
 

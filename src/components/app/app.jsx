@@ -1,5 +1,5 @@
 import { Preloader } from '@krgaa/react-developer-burger-ui-components';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { AppHeader } from '@components/app-header/app-header';
 import AppModal from '@components/app-modal/app-modal.jsx';
@@ -44,8 +44,12 @@ export const App = () => {
     setModalState({ type: 'order' });
   }
 
-  const bun = ingredients.find((i) => i.type === bunCategory.type);
-  const fillings = ingredients.filter((i) => i.type !== bunCategory.type);
+  const { bun, fillings, selection } = useMemo(() => {
+    const bun = ingredients.find((i) => i.type === bunCategory.type);
+    const fillings = ingredients.filter((i) => i.type !== bunCategory.type);
+    const selection = bun ? [bun, ...fillings, bun] : [];
+    return { bun, fillings, selection };
+  }, [ingredients]);
 
   let content;
   if (isLoading) {
@@ -64,7 +68,7 @@ export const App = () => {
           <BurgerIngredients
             ingredients={ingredients}
             onIngredientClick={handleIngredientClick}
-            selection={[bun, ...fillings, bun]}
+            selection={selection}
           />
           <BurgerConstructor bun={bun} fillings={fillings} onOrder={handleOrder} />
         </main>

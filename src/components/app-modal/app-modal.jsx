@@ -14,7 +14,7 @@ function AppModal({ modalState, onClose }) {
       );
     case 'order':
       return (
-        <Modal title="Детали заказа" onClose={onClose}>
+        <Modal title="Детали заказа" hideTitle onClose={onClose}>
           <OrderDetails orderNumber={testOrderNumber} />
         </Modal>
       );

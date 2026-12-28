@@ -8,15 +8,15 @@ import styles from './modal.module.css';
 
 const modalRoot = document.getElementById('modal-root');
 
-function Modal({ title, children, onClose }) {
+function Modal({ title, hideTitle = false, children, onClose }) {
   useEffect(() => {
-    function handleKeyUp(e) {
+    function handleKeyDown(e) {
       if (e.key === 'Escape') {
         onClose();
       }
     }
-    document.addEventListener('keydown', handleKeyUp);
-    return () => document.removeEventListener('keydown', handleKeyUp);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
   const content = (
@@ -24,7 +24,7 @@ function Modal({ title, children, onClose }) {
       <ModalOverlay onClose={onClose} />
       <div className={`${styles.modal} custom-scroll`} role="dialog" aria-label={title}>
         <div className={styles.header}>
-          <h2 className="text text_type_main-large">{title}</h2>
+          {!hideTitle && <h2 className="text text_type_main-large">{title}</h2>}
           <button
             type="button"
             className={styles.close}

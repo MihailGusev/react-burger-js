@@ -16,7 +16,7 @@ export const BurgerConstructor = ({ bun, fillings, onOrder }) => {
       <ConstructorElement
         type="top"
         isLocked
-        text={bun.name}
+        text={`${bun.name} (верх)`}
         price={bun.price}
         thumbnail={bun.image_mobile}
       />
@@ -35,7 +35,7 @@ export const BurgerConstructor = ({ bun, fillings, onOrder }) => {
       <ConstructorElement
         type="bottom"
         isLocked
-        text={bun.name}
+        text={`${bun.name} (низ)`}
         price={bun.price}
         thumbnail={bun.image_mobile}
       />

@@ -29,7 +29,7 @@
   z-index: -1;
   background: linear-gradient(135deg, #801ab2, #4c4cff);
   border-radius: 36% 50% 40%;
-  opacity: 0.4;
+  opacity: 0.08;
   content: '';
 }
 
